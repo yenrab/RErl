@@ -483,7 +483,6 @@ pub struct Down {
 ### 15.1 GenStateM Flow
 
 ```mermaid
-
 stateDiagram-v2
   [*] --> Init
   Init --> S: initialize -> (state, timeout)
@@ -497,7 +496,6 @@ stateDiagram-v2
 
 ### 15.2 GenServer Call/Cast Sequence
 ```mermaid
-
 sequenceDiagram
   participant C as Caller
   participant S as GenServer
