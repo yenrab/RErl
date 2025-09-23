@@ -544,7 +544,6 @@ sequenceDiagram
     Note over A,B: Panic is caught, EM remains alive
   end
   deactivate EM
-
   ```
 
 ### 15.5 System Components Overview
@@ -575,10 +574,14 @@ flowchart LR
   EM -. monitor/link .-> R
   SD -. monitor/link .-> R
 
-  note right of GS: always traps panics<br/>mailbox per process
-  note right of SM: explicit states<br/>timeouts allowed
-  note right of EM: fan-out to subscribers
-  note right of SD: serialized data structure ops
+  GS_note[/"always traps panics, mailbox per process"/]
+  GS -.-> GS_note
+  SM_note[/"explicit states, timeouts allowed"/]
+  SM -.-> SM_note
+  EM_note[/"fan-out to subscribers"/]
+  EM -.-> EM_note
+  SD_note[/"serialized data structure ops"/]
+  SD -.-> SD_note
 ```
 
 
